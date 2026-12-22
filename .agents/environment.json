@@ -1,0 +1,9 @@
+{
+  "install": "set -euo pipefail; touch \"$HOME/.bashrc\"; sed -i '/case \\$- in/,/esac/d' \"$HOME/.bashrc\" 2>/dev/null || true; mkdir -p \"$HOME/.local/bin\"; grep -qxF 'export PATH=\"$HOME/.local/bin:$PATH\"' \"$HOME/.bashrc\" || echo 'export PATH=\"$HOME/.local/bin:$PATH\"' >> \"$HOME/.bashrc\"; export PATH=\"$HOME/.local/bin:$PATH\"; if ! command -v autocorrect >/dev/null 2>&1; then case \"$(uname -m)\" in x86_64) arch=amd64 ;; aarch64|arm64) arch=arm64 ;; *) echo \"Unsupported arch: $(uname -m)\" >&2; exit 1 ;; esac; tmp_dir=\"$(mktemp -d)\"; trap 'rm -rf \"$tmp_dir\"' EXIT; curl -fsSL \"https://github.com/huacnlee/autocorrect/releases/latest/download/autocorrect-linux-${arch}.tar.gz\" -o \"$tmp_dir/autocorrect.tar.gz\"; tar -xzf \"$tmp_dir/autocorrect.tar.gz\" -C \"$tmp_dir\"; install -m 0755 \"$tmp_dir/autocorrect\" \"$HOME/.local/bin/autocorrect\"; rm -rf \"$tmp_dir\"; trap - EXIT; fi; COREPACK_ENABLE_DOWNLOAD_PROMPT=0 pnpm install --frozen-lockfile",
+  "terminals": [
+    {
+      "name": "VitePress Dev Server",
+      "command": "pnpm run dev"
+    }
+  ]
+}
